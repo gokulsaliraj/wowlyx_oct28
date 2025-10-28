@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wowlyx - Vision Intelligence Platform</title>
+
+<!-- Tailwind & Fonts -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  body {
+    background: linear-gradient(180deg, #f4f4f8 0%, #e8e8ee 100%);
+    font-family: 'Inter', sans-serif;
+    color: #1a1a1a;
+    overflow-x: hidden;
+  }
+
+  .space { height: 100vh; }
+  .space--small { height: 50vh; }
+
+  /* Card Section Base */
+  .cards {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: repeat(var(--cards-count), var(--card-height));
+    gap: 50px 0;
+  }
+
+  .card {
+    position: sticky;
+    top: 55%;
+    transform: translateY(-50%);
+  }
+
+  .card__inner {
+    will-change: transform;
+    background: #fff;
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform-origin: center top;
+    transition: transform 0.5s ease, filter 0.5s ease;
+  }
+
+  .card__image-container {
+    position: relative;
+    height: 80vh;
+    overflow: hidden;
+  }
+
+  .card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+
+  .card__inner:hover .card__image {
+    transform: scale(1.05);
+    filter: brightness(1.05);
+  }
+
+  .card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.1));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem 2.5rem;
+    color: white;
+  }
+
+  .card__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .card__description {
+    line-height: 1.6;
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card__button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    backdrop-filter: blur(6px);
+    color: white;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 0.75rem 1.25rem;
+    transition: all 0.3s ease;
+  }
+
+  .card__button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(5px);
+  }
+
+  footer {
+    background: #111827;
+    color: #d1d5db;
+  }
+
+  footer a:hover {
+    color: #facc15;
+  }
+
+  /* Heading above cards */
+  .cards-heading {
+    max-width: 900px;
+    margin: 0 auto 4rem auto;
+    text-align: center;
+  }
+
+  .cards-heading h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .cards-heading p {
+    font-size: 1.25rem;
+    color: #4b5563;
+  }
+</style>
+</head>
+
+<body>
+  <div id="navbar-container"></div>
+
+    <!-- Hero placeholder -->
+  <div id="hero-container"></div>
+
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-6">
+    
+    <!-- Section Heading -->
+    <div class="text-center max-w-3xl mx-auto mb-12">
+<h2 class="text-3xl md:text-4xl mb-5 font-bold text-gray-900 flex items-center justify-center gap-3 group">
+  <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-yellow-400 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+         stroke="rgb(55, 55, 55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+         class="w-7 h-7 transition-transform duration-300 group-hover:scale-110">
+      <path d="M8 15s1.5 2 4 2 4-2 4-2" />
+      <line x1="9" y1="10" x2="9.01" y2="10" />
+      <line x1="15" y1="10" x2="15.01" y2="10" />
+    </svg>
+  </div>
+  Making Systems Make Sense
+</h2>
+
+      <p class="text-lg md:text-xl text-gray-700 font-light leading-relaxed fade-up delay-2 max-w-2xl mx-auto">
+        Discover the tools and technologies that make our platform smarter, faster, and easier to use.
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Your feature cards here -->
+    </div>
+
+  </div>
+</section>
+
+<!-- SHOWCASE SECTION -->
+<section class="showcase">
+  <div class="showcase-container">
+    <!-- Phone -->
+    <div class="mobile-screen-wrapper">
+      <div class="mobile-screen">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" class="active">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80">
+
+        <div class="submenu">
+          <button data-index="0" class="active">1</button>
+          <button data-index="1">2</button>
+          <button data-index="2">3</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text Sections -->
+    <div class="text-container">
+      <section class="visible">
+        <h2>WatchTower – Real-time Eyes on Everything</h2>
+        <p>Wowlyx WatchTower is your command center for real-time visual analytics.
+           Monitor live streams, detect events, track people or vehicles, and get instant alerts, all powered by Wowlyx intelligence.</p>
+      </section>
+
+      <section>
+        <h2>Wowlyx Solutions</h2>
+        <p>Built on the Wowlyx Intelligence Platform, each product turns vision and context into meaningful action.
+        From smart surveillance to intelligent automation, our tools connect insight to impact.</p>
+      </section>
+
+      <section>
+        <h2>Cinematic Moments</h2>
+        <p>Every frame tells a story 🎬 — immerse yourself in emotion, texture, and rhythm, where art meets feeling.
+        Experience the next level of visual intelligence with Wowlyx.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* -------------------- SHOWCASE SECTION -------------------- */
+  .showcase {
+    padding-top: 100px;
+  }
+
+  .showcase-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 60px;
+    gap: 100px;
+  }
+
+  .showcase .mobile-screen-wrapper {
+    position: sticky;
+    top: 15%;
+    width: 340px;
+    height: 700px;
+    flex-shrink: 0;
+  }
+
+  .showcase .mobile-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 40px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.15);
+    border: 12px solid #111827;
+    box-shadow: 0 20px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .showcase .mobile-screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 28px;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .showcase .mobile-screen img.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .showcase .submenu {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    padding: 10px 20px;
+    border-radius: 40px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .showcase .submenu button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    color: #1e1b4b;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .showcase .submenu button.active {
+    background: linear-gradient(135deg, #f1ef63, #ffee00);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(99, 102, 241, 0.6);
+    transform: scale(1.15);
+  }
+
+  .showcase .text-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 350px;
+    margin-top: 650px;
+  }
+
+  .showcase .text-container section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+    margin-bottom: 150px;
+  }
+
+  .showcase .text-container section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .showcase h2 {
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, #ffee00, #ffd900);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+  }
+
+  .showcase p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #333;
+    max-width: 650px;
+  }
+
+  @media (max-width: 1024px) {
+    .showcase-container {
+      flex-direction: column;
+      align-items: center;
+      padding: 0 30px;
+    }
+    .showcase .mobile-screen-wrapper {
+      width: 85%;
+      max-width: 360px;
+      height: 600px;
+    }
+    .showcase .text-container {
+      margin-top: 550px;
+      gap: 250px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .showcase .mobile-screen-wrapper {
+      max-width: 320px;
+      height: 500px;
+    }
+    .showcase .text-container {
+      margin-top: 450px;
+      gap: 180px;
+    }
+    .showcase h2 {
+      font-size: 1.8rem;
+    }
+    .showcase p {
+      font-size: 1.05rem;
+    }
+  }
+</style>
+
+<script>
+  const showcaseSections = document.querySelectorAll('.showcase .text-container section');
+  const showcaseImages = document.querySelectorAll('.showcase .mobile-screen img');
+  const showcaseButtons = document.querySelectorAll('.showcase .submenu button');
+
+  function handleShowcaseScroll() {
+    const triggerBottom = window.innerHeight * 0.8;
+    const triggerTop = 50;
+
+    showcaseSections.forEach((sec, i) => {
+      const rect = sec.getBoundingClientRect();
+      if (
+        (rect.top < triggerBottom && rect.bottom > triggerTop) ||
+        (i === showcaseSections.length - 1 && window.scrollY + window.innerHeight >= document.body.offsetHeight - 10)
+      ) {
+        sec.classList.add('visible');
+        showcaseImages.forEach(img => img.classList.remove('active'));
+        showcaseButtons.forEach(btn => btn.classList.remove('active'));
+        showcaseImages[i]?.classList.add('active');
+        showcaseButtons[i]?.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', handleShowcaseScroll);
+  handleShowcaseScroll();
+
+  showcaseButtons.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      showcaseImages.forEach(img => img.classList.remove('active'));
+      showcaseButtons.forEach(b => b.classList.remove('active'));
+      showcaseImages[i].classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: showcaseSections[i].offsetTop - 100, behavior: 'smooth' });
+    });
+  });
+</script>
+
+  <div class="space space--small"></div>
+
+  <!-- Section 1 -->
+  <section class="cards cards-solutions">
+    <div class="card">
+      <div class="card__inner">
+        <div class="card__image-container">
+          <img class="card__image" src="./images/2151039338.jpg">
+          <div class="card__overlay">
+            <h1 class="card__title">Real-Time Insights</h1>
+            <p class="card__description">Analyze live data from cameras and sensors to make instant decisions.</p>
+            <button class="card__button">Explore <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__inner">
+        <div class="card__image-container">
+          <img class="card__image" src="./images/2150757411.jpg">
+          <div class="card__overlay">
+            <h1 class="card__title">Smart Security</h1>
+            <p class="card__description">Enhance safety and security in smart environments.</p>
+            <button class="card__button">Discover <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__inner">
+        <div class="card__image-container">
+          <img class="card__image" src="./images/2151488717.jpg">
+          <div class="card__overlay">
+            <h1 class="card__title">AI-Powered Analytics</h1>
+            <p class="card__description">Drive smarter insights through data intelligence.</p>
+            <button class="card__button">Learn More <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="space"></div>
+
+  <!-- Section 2 -->
+  <section class="cards cards-products">
+    <div class="card">
+      <div class="card__inner">
+        <div class="card__image-container">
+          <img class="card__image" src="./images/2152024166.jpg">
+          <div class="card__overlay">
+            <h1 class="card__title">Scalable Platform</h1>
+            <p class="card__description">Grow effortlessly with flexible architecture.</p>
+            <button class="card__button">Start <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    
+  </section>
+
+  <footer class="py-16 px-6 text-center text-sm border-t border-gray-800">
+    &copy; 2025 Wowlyx. All rights reserved.
+  </footer>
+
+  <!-- AAT.js -->
+  <script src="https://unpkg.com/aat.js/dist/aat.min.js"></script>
+  <script>
+    const { ScrollObserver, valueAtPercentage } = aat;
+
+    function initScrollCards(selector) {
+      const container = document.querySelector(selector);
+      if (!container) return;
+      const cards = container.querySelectorAll('.card');
+
+      container.style.setProperty('--cards-count', cards.length);
+      container.style.setProperty('--card-height', `${cards[0].clientHeight}px`);
+
+      cards.forEach((card) => {
+        const cardInner = card.querySelector('.card__inner');
+
+        // Each card only moves within its own scroll range
+        ScrollObserver.Element(card, {
+          offsetTop: 0,
+          offsetBottom: 0
+        }).onScroll(({ percentageY }) => {
+          const scale = valueAtPercentage({ from: 1, to: 0.85, percentage: percentageY });
+          const brightness = valueAtPercentage({ from: 1, to: 0.6, percentage: percentageY });
+          const translate = valueAtPercentage({ from: 0, to: -150, percentage: percentageY });
+
+          cardInner.style.transform = `translateY(${translate}px) scale(${scale})`;
+          cardInner.style.filter = `brightness(${brightness})`;
+        });
+      });
+    }
+
+    initScrollCards('.cards-solutions');
+    initScrollCards('.cards-products');
+
+    lucide.createIcons();
+  </script>
+
+  <script>
+    // Load hero & navbar
+    fetch('hero.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('hero-container').innerHTML = data;
+      })
+      .catch(err => console.error('Hero failed to load:', err));
+
+    fetch('nav.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('navbar-container').innerHTML = data;
+        const script = document.createElement('script');
+        script.src = 'script.js';
+        document.body.appendChild(script);
+      })
+      .catch(err => console.error('Navbar failed to load:', err));
+  </script>
+    <!-- Load hero dynamically -->
+<script src="script.js" defer></script>
+
+
+</body>
+</html>

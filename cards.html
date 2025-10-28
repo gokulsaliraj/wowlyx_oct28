@@ -1,0 +1,109 @@
+<script>
+// --- CARD DATA RENDER ---
+function renderCards(sectionId, data) {
+  const section = document.getElementById(sectionId);
+  data.forEach((card, i) => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.style.zIndex = data.length - i;
+    div.innerHTML = `
+      <div class="card__image-container">
+        <img src="${card.img}" class="card__image" alt="">
+        <div class="card__overlay">
+          <h1 class="card__title">${card.title}</h1>
+          <p class="card__description">${card.desc}</p>
+          <button class="card__button">${card.btn} <i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+    `;
+    section.appendChild(div);
+  });
+  lucide.createIcons();
+}
+
+// --- CARD DATA EXAMPLES ---
+const cardData1 = [
+  { img: "./images/2151039338.jpg", title: "Real-Time Insights", desc: "Analyze live data instantly.", btn: "Explore" },
+  { img: "./images/2150757411.jpg", title: "Smart Security", desc: "Enhance safety in urban environments.", btn: "Discover" },
+  { img: "./images/2151488717.jpg", title: "Efficient Operations", desc: "Streamline processes and productivity.", btn: "Begin" },
+];
+const cardData2 = [
+  { img: "./images/ai1.jpg", title: "Predictive Analytics", desc: "Forecast trends with AI.", btn: "Learn More" },
+  { img: "./images/ai2.jpg", title: "Automation", desc: "Automate repetitive tasks.", btn: "Discover" },
+];
+
+// --- RENDER CARDS ---
+renderCards("cards-section1", cardData1);
+renderCards("cards-section2", cardData2);
+
+// --- SELECT ELEMENTS ---
+const hero = document.getElementById("hero-container");
+const sections = [
+  hero,
+  document.getElementById("cards-section1"),
+  document.getElementById("section1"),
+  document.getElementById("cards-section2"),
+  document.getElementById("section2"),
+];
+
+let scrollIndex = 0;
+let isScrolling = false;
+let lastScrollTime = 0;
+
+// --- LIQUID STACK ANIMATION ---
+function animateSectionStack(idx) {
+  sections.forEach((section, i) => {
+    const delay = Math.abs(i - idx) * 0.05;
+
+    if (i < idx) {
+      gsap.to(section, { y: "-130%", opacity: 0, scale: 0.9, duration: 0.8, ease: "power1.out", delay });
+    } else if (i === idx) {
+      gsap.to(section, { y: "0%", opacity: 1, scale: 1, duration: 0.8, ease: "power1.out", delay });
+
+      // Animate cards inside this section
+      const cards = section.querySelectorAll(".card");
+      if (cards.length > 0) {
+        gsap.fromTo(cards, 
+          { y: 50, opacity: 0, scale: 0.9 }, 
+          { y: 0, opacity: 1, scale: 1, stagger: 0.1, duration: 0.8, ease: "power1.out" }
+        );
+      }
+
+    } else {
+      gsap.to(section, { y: "130%", opacity: 0, scale: 0.9, duration: 0.8, ease: "power1.out", delay });
+    }
+  });
+
+  // Show header if it's a cards section
+  document.querySelectorAll(".cards-header").forEach(h => h.classList.remove("visible"));
+  const activeSection = sections[idx];
+  if (activeSection.classList.contains("cards-section")) {
+    const header = activeSection.querySelector(".cards-header");
+    if (header) header.classList.add("visible");
+  }
+}
+
+// --- START BUTTON CLICK ---
+document.getElementById("startButton").addEventListener("click", () => {
+  scrollIndex = 1;
+  animateSectionStack(scrollIndex);
+});
+
+// --- SCROLL EVENT ---
+window.addEventListener("wheel", e => {
+  e.preventDefault();
+  const now = Date.now();
+  if (isScrolling || Math.abs(e.deltaY) < 20 || now - lastScrollTime < 600) return;
+
+  isScrolling = true;
+  if (e.deltaY > 0 && scrollIndex < sections.length - 1) scrollIndex++;
+  else if (e.deltaY < 0 && scrollIndex > 0) scrollIndex--;
+
+  animateSectionStack(scrollIndex);
+  lastScrollTime = now;
+  setTimeout(() => isScrolling = false, 700);
+}, { passive: false });
+
+// --- INITIAL STATE ---
+animateSectionStack(0);
+</script>
